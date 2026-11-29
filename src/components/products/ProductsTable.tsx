@@ -48,7 +48,7 @@ export default function ProductsTable({
 
               <td>{product.category?.name ?? "Uncategorised"}</td>
 
-              <td>{product.hair_type ?? "—"}</td>
+              <td>{product.hair_type ?? "-"}</td>
 
               <td>{product.product_variants?.length ?? 0}</td>
 
@@ -60,6 +60,7 @@ export default function ProductsTable({
                 <div className="product-actions">
                   <button
                     type="button"
+                    className="edit-button"
                     onClick={() => onEdit(product)}
                   >
                     Edit
@@ -70,7 +71,7 @@ export default function ProductsTable({
                     className="delete-button"
                     onClick={() => onDelete(product)}
                   >
-                    Delete
+                    Drop
                   </button>
                 </div>
               </td>

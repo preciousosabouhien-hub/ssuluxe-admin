@@ -41,7 +41,7 @@ return (
         {variants.length > 1 && (
           <button
             type="button"
-            className="delete-button"
+            className="remove-variant-btn"
             onClick={() => onRemove(index)}
           >
             Remove
@@ -49,7 +49,7 @@ return (
         )}
       </div>
       <label>
-        SKU
+        Stock Keeping Unit
         <div className="sku-input-group">
           <input
             type="text"
@@ -61,6 +61,7 @@ return (
           />
           <button
             type="button"
+            className="sku-gen"
             onClick={() =>
               onChange(
                 index,

@@ -275,6 +275,7 @@ export default function ProductForm({
       <div className="product-form-actions">
         <button
           type="button"
+          className="cancel-upload"
           onClick={onCancel}
           disabled={saving}
         >
@@ -283,8 +284,7 @@ export default function ProductForm({
 
         <button
           type="submit"
-          disabled={saving}
-        >
+          className="save-product-btn" >
           {saving
             ? "Saving Product..."
             : initialData
