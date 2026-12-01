@@ -20,7 +20,7 @@ export default function Sidebar({open,onClose}:{open:boolean;onClose:()=>void}){
     </p>{group.items.map(item=>{const Icon=item.icon;
         return <button key={item.name} className={`nav-item ${activePage===item.name?"active":""}`} onClick={()=>{setActivePage(item.name);onClose();}}>
             <Icon size={17}/><span>
-                {item.name}</span>{item.name==="Orders Report"&&<span className="nav-count">12
+                {item.name}</span>{item.name==="Orders Report"&&<span className="nav-count">1
                 </span>}{item.name==="Overview"&&<ChevronRight className="nav-chevron" size={14}/>}</button>})}
                 </div>)}</nav>
                 

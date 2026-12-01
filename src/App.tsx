@@ -66,10 +66,7 @@ return <OverviewPage/> ;
     );
   case "Orders Report":
     return (
-      <PlaceholderPage
-        title="Orders Management"
-        description="View and manage customer orders here."
-      />
+        <OrdersTable />
     );
   case "Sales Report":
     return (

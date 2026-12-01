@@ -55,15 +55,6 @@ return (
     <strong>{activePage}</strong>
   </div>
   <div className="top-actions">
-    <label className="top-search">
-      <Search size={16} />
-      <input
-        value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
-        placeholder="Search orders..."
-      />
-      <kbd>⌘ K</kbd>
-    </label>
     <button
       className="icon-button notification-button"
       aria-label="Notifications"
