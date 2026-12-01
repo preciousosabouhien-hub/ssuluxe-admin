@@ -4,6 +4,5 @@ export default function PageHeader(){const {activePage,showNotice}=useDashboard(
 return 
 <div className="page-heading">
     <div className="eyebrow">
-    <span className="live-dot"/> LIVE OVERVIEW</div><div className="heading-actions">
-        </div>
+    <span className="live-dot"/> LIVE OVERVIEW</div>
         </div>}
