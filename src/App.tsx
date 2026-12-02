@@ -6,7 +6,7 @@ import PageHeader from "./components/PageHeader";
 import MetricCard from "./components/MetricCard";
 import RevenueChart from "./components/RevenueChart";
 import {SalesActivityChart,CustomerSatisfaction,TrafficSources,} from "./components/AnalyticsCards";
-import OrdersTable from "./components/OrdersTable";
+import Orders from "./components/Orders";
 import Wishlist from "./components/Wishlist";
 import Footer from "./components/Footer";
 import Toast from "./components/Toast";
@@ -23,7 +23,7 @@ return (
     <SalesActivityChart />
     <CustomerSatisfaction />
   </div>
-  <OrdersTable />
+  <Orders/>
 </> ); }
 
 function PlaceholderPage({ title, description}: {
@@ -66,7 +66,7 @@ return <OverviewPage/> ;
     );
   case "Orders Report":
     return (
-        <OrdersTable />
+        <Orders />
     );
   case "Sales Report":
     return (
