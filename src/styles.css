@@ -622,7 +622,7 @@ transition: all 0.5s ease-in;
   display: flex;
   align-items: center;
   gap: 16px;
-  background: #dad3d3;
+  background: #fffefe;
   border:none;
   border-radius: 12px;
   padding: 22px;
@@ -672,7 +672,7 @@ transition: all 0.5s ease-in;
 /* ORDERS CONTENT */
 
 .orders-content {
-  background: #dad3d3;
+  background: #ffffffe7;
   border-radius: 12px;
   padding: 24px;
   box-shadow: 0 3px 12px rgba(236, 155, 232, 0.479);
@@ -873,7 +873,7 @@ transition: all 0.5s ease-in;
 
 .orders-empty h3 {
   font-family: Georgia, serif;
-  color: #3d2920;
+  color: #000000;
   margin: 15px 0 7px;
   font-size: 19px;
 }
@@ -887,8 +887,9 @@ transition: all 0.5s ease-in;
 
 .orders-table-footer {
   padding-top: 18px;
-  color: #9b8b80;
+  color: #1d1a17;
   font-size: 12px;
+  font-weight:bold;
 }
 
 /* LOADING AND ERROR */
@@ -896,14 +897,14 @@ transition: all 0.5s ease-in;
 .orders-loading,
 .orders-error {
   padding: 40px;
-  color: #3d2920;
+  color: var(--complimentary-color-2);
   font-size: 14px;
 }
 
 .orders-error button {
   margin-top: 12px;
   padding: 10px 16px;
-  background: #3d2920;
+  background: #ff1a1a;
   color: #fff;
   border: none;
   border-radius: 6px;
