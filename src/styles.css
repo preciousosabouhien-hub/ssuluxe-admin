@@ -754,12 +754,12 @@ transition: all 0.5s ease-in;
   background: #faf8f4;
   border: 1px solid #e8ded6;
   border-radius: 8px;
-  color: #98765b;
+  color: #853ab1;
   transition: 0.2s ease;
 }
 
 .orders-date-filter:focus-within {
-  border-color: #98765b;
+  border-color: #be73d1;
   box-shadow: 0 0 0 3px rgba(152, 118, 91, 0.08);
 }
 
@@ -768,7 +768,7 @@ transition: all 0.5s ease-in;
   background: transparent;
   padding: 10px 0;
   outline: none;
-  color: #3d2920;
+  color: #110c09;
   min-width: 125px;
 }
 
@@ -787,7 +787,7 @@ transition: all 0.5s ease-in;
   border: none;
   outline: none;
   background: transparent;
-  color: #3d2920;
+  color: #201611;
   font-family: inherit;
   font-size: 12px;
   cursor: pointer;
@@ -795,11 +795,11 @@ transition: all 0.5s ease-in;
 }
 
 .orders-custom-date input:focus {
-  accent-color: #98765b;
+  accent-color: #c578d4;
 }
 
 .orders-custom-date span {
-  color: #a3978e;
+  color: #312d2a;
   font-size: 11px;
 }
 
@@ -823,13 +823,13 @@ transition: all 0.5s ease-in;
   border: 1px solid #e8ded6;
   border-radius: 8px;
   background: #faf8f4;
-  color: #3d2920;
+  color: var(--complimentary-color-2-variant);
   outline: none;
   cursor: pointer;
 }
 
 .orders-toolbar > .orders-filter:focus {
-  border-color: #98765b;
+  border-color: #c26bf5;
 }
 
 /* RESPONSIVE */
