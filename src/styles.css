@@ -197,7 +197,7 @@
 }
 
 .products-table th {
-  background: #c7c6c4af;
+  background: #ffffffaf;
   color: var(--complimentary-color-2);
   font-weight: 600;
 }
@@ -556,8 +556,8 @@ transition: all 0.5s ease-in;
   }
 }
 
-/* ================================
-   ORDERS MANAGEMENT PAGE
+/* ====================================================================
+                                                                      ORDERS MANAGEMENT PAGE
 ================================ */
 
 .orders-page {
@@ -741,7 +741,144 @@ transition: all 0.5s ease-in;
   outline: none;
   cursor: pointer;
 }
+/* ========================================
+   ORDERS DATE FILTER
+======================================== */
 
+.orders-date-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  min-height: 44px;
+  background: #faf8f4;
+  border: 1px solid #e8ded6;
+  border-radius: 8px;
+  color: #98765b;
+  transition: 0.2s ease;
+}
+
+.orders-date-filter:focus-within {
+  border-color: #98765b;
+  box-shadow: 0 0 0 3px rgba(152, 118, 91, 0.08);
+}
+
+.orders-date-filter .orders-filter {
+  border: none;
+  background: transparent;
+  padding: 10px 0;
+  outline: none;
+  color: #3d2920;
+  min-width: 125px;
+}
+
+.orders-custom-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  background: #faf8f4;
+  border: 1px solid #e8ded6;
+  border-radius: 8px;
+  min-height: 44px;
+}
+
+.orders-custom-date input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #3d2920;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.orders-custom-date input:focus {
+  accent-color: #98765b;
+}
+
+.orders-custom-date span {
+  color: #a3978e;
+  font-size: 11px;
+}
+
+/* TOOLBAR LAYOUT */
+
+.orders-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.orders-toolbar .orders-search {
+  flex: 1;
+  min-width: 220px;
+}
+
+.orders-toolbar > .orders-filter {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #e8ded6;
+  border-radius: 8px;
+  background: #faf8f4;
+  color: #3d2920;
+  outline: none;
+  cursor: pointer;
+}
+
+.orders-toolbar > .orders-filter:focus {
+  border-color: #98765b;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .orders-toolbar {
+    align-items: stretch;
+  }
+
+  .orders-toolbar .orders-search {
+    flex-basis: 100%;
+  }
+
+  .orders-toolbar > .orders-filter,
+  .orders-date-filter {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .orders-custom-date {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+
+  .orders-custom-date input {
+    width: 42%;
+  }
+}
+
+@media (max-width: 420px) {
+  .orders-date-filter {
+    padding: 0 8px;
+    gap: 5px;
+  }
+
+  .orders-date-filter .orders-filter {
+    min-width: 0;
+    width: 100%;
+    font-size: 11px;
+  }
+
+  .orders-custom-date {
+    gap: 5px;
+  }
+
+  .orders-custom-date input {
+    font-size: 10px;
+  }
+}
 /* ORDERS TABLE */
 
 .orders-table-wrapper {

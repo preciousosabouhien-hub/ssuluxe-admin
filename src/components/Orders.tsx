@@ -9,14 +9,43 @@ import OrdersToolbar from "./orders/OrdersToolbar";
 import OrdersTable from "./orders/OrdersTable";
 import OrderDetailsModal from "./orders/OrderDetailsModal";
 
+function getLocalDateKey(date: Date){
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
 export default function Orders() {
   const { orders, loading, error, fetchOrders, updateOrderStatus, } = useOrders();
 
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [datePreset, setDatePreset] = useState("all");
+  const [startDate, setStartDate ] = useState("");
+  const [endDate, setEndDate] = useState("");
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   const filteredOrders = useMemo(() => {
+    const today = new Date ();
+
+    let filterStart = "";
+    let filterEnd = getLocalDateKey(today);
+
+    if (datePreset === "today"){
+      filterStart = filterEnd;
+    }
+
+    if (datePreset === "last7"){
+      const date = new Date(today);
+      date.setDate(date.getDate() - 6);
+
+      filterStart = getLocalDateKey(date);
+    }
+    if (datePreset === "custom"){
+      filterStart = startDate;
+      filterEnd = endDate;
+    }
     return orders.filter((order) => {
       const search = searchTerm.toLowerCase();
 
@@ -31,9 +60,19 @@ export default function Orders() {
         statusFilter === "all" ||
         order.order_status.toLowerCase() === statusFilter;
 
-      return matchesSearch && matchesStatus;
+      const orderDate = getLocalDateKey(
+        new Date(order.created_at)
+      );
+
+      const matchesDate = datePreset === "all" || 
+      ( 
+        (!filterStart  || orderDate >= filterStart) &&
+        (!filterEnd || orderDate <= filterEnd)
+      );
+
+      return matchesSearch && matchesStatus && matchesDate;
     });
-  }, [orders, searchTerm, statusFilter]);
+  }, [orders, searchTerm, statusFilter, datePreset, startDate, endDate,]);
 
   if (loading) {
     return <div className="orders-loading">Loading orders...</div>;
@@ -86,6 +125,12 @@ export default function Orders() {
           setSearchTerm={setSearchTerm}
           statusFilter={statusFilter}
           setStatusFilter={setStatusFilter}
+          datePreset={datePreset}
+          setDatePreset={setDatePreset}
+          startDate={startDate}
+          setStartDate={setStartDate}
+          endDate={endDate}
+          setEndDate={setEndDate}
         />
 
         {/* ORDERS TABLE */}
