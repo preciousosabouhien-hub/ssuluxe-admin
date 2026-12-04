@@ -13,17 +13,14 @@ import Toast from "./components/Toast";
 import Products from "./components/Products";
 import { metrics } from "./data/dashboardData";
 import { useDashboard } from "./context/DashboardContext";
+import { useAnalytics } from "./hooks/useAnalytics";
+import AnalyticsOverview from "./components/analytics/AnalyticsOverview";
 
 function OverviewPage() {
 return (
-<>
-    <RevenueChart />
-
-  <div className="middle-grid">
-    <SalesActivityChart />
+<><AnalyticsPage />
+ 
     <CustomerSatisfaction />
-  </div>
-  <Orders/>
 </> ); }
 
 function PlaceholderPage({ title, description}: {
@@ -35,6 +32,40 @@ return (
 {description} </p>
 </section>
 );
+}
+function AnalyticsPage() {
+  const { analytics, loading, error, fetchOrders, currency } =
+    useAnalytics();
+
+  if (loading) {
+    return <p>Loading analytics...</p>;
+  }
+
+  if (error) {
+    return (
+      <div className="card" style={{ padding: "24px" }}>
+        <p>Unable to load analytics: {error}</p>
+        <button onClick={fetchOrders}>Try Again</button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="analytics-page">
+      <div className="analytics-page-header">
+        <h2>Sales Analytics</h2>
+        <p>Monitor your store's sales performance and activity.</p>
+      </div>
+
+      <AnalyticsOverview
+        totalOrderValue={analytics.totalOrderValue}
+        totalOrders={analytics.validOrders}
+        averageOrderValue={analytics.averageOrderValue}
+        productsSold={analytics.productsSold}
+        currency={currency}
+      />
+    </div>
+  );
 }
 
 export default function App() {
@@ -51,11 +82,7 @@ return <OverviewPage/> ;
       <Products />
     );
   case "Analytics":
-    return (
-      <PlaceholderPage
-        title="Analytics"
-        description="Your store analytics will appear here."
-      />
+    return( <AnalyticsPage   />
     );
   case "Customers":
     return (

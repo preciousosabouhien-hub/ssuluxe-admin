@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, Download } from "lucide-react";
 
 import { useOrders } from "../hooks/useOrders";
 import type { Order } from "../types/order";
@@ -15,6 +15,73 @@ function getLocalDateKey(date: Date){
   const day = String(date.getDate()).padStart(2, "0");
 
   return `${year}-${month}-${day}`;
+}
+function exportOrdersToCSV(orders: Order[]) {
+  if (orders.length === 0) return;
+
+  const headers = [
+    "Order Number",
+    "Customer Name",
+    "Customer Email",
+    "Phone",
+    "Order Date",
+    "Products",
+    "Subtotal",
+    "Shipping Fee",
+    "Total",
+    "Currency",
+    "Payment Status",
+    "Order Status",
+    "Shipping Address",
+    "Shipping Method",
+  ];
+
+  const escapeCSV = (value: unknown) => {
+    const text = String(value ?? "");
+    return `"${text.replace(/"/g, '""')}"`;
+  };
+
+  const rows = orders.map((order) => [
+    order.order_number,
+    `${order.first_name} ${order.last_name}`,
+    order.customer_email,
+    order.phone,
+    new Date(order.created_at).toLocaleDateString(),
+    order.order_items
+      ?.map((item) => `${item.product_name} (Qty: ${item.quantity})`)
+      .join("; "),
+    order.subtotal,
+    order.shipping_fee,
+    order.total,
+    order.currency,
+    order.payment_status,
+    order.order_status,
+    `${order.shipping_address}, ${order.shipping_city}, ${order.shipping_state}, ${order.shipping_country}`,
+    order.shipping_method,
+  ]);
+
+  const csvContent = [
+    headers.map(escapeCSV).join(","),
+    ...rows.map((row) => row.map(escapeCSV).join(",")),
+  ].join("\n");
+
+  const blob = new Blob(["\uFEFF" + csvContent], {
+    type: "text/csv;charset=utf-8;",
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = `ssuxuluxe-orders-${new Date()
+    .toISOString()
+    .slice(0, 10)}.csv`;
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
 }
 export default function Orders() {
   const { orders, loading, error, fetchOrders, updateOrderStatus, } = useOrders();
@@ -36,7 +103,7 @@ export default function Orders() {
       filterStart = filterEnd;
     }
 
-    if (datePreset === "last7"){
+    if (datePreset === "last30"){
       const date = new Date(today);
       date.setDate(date.getDate() - 6);
 
@@ -96,14 +163,24 @@ export default function Orders() {
           <h1>Orders Management</h1>
           <p>Track, manage and monitor customer orders.</p>
         </div>
+    <div className="orders-header-actions">
 
-        <button
-          className="orders-refresh-btn"
-          onClick={fetchOrders}
-        >
-          <RefreshCw size={16} />
-          Refresh Orders
-        </button>
+  <button
+    className="orders-export-btn"
+    onClick={() => exportOrdersToCSV(filteredOrders)}
+    disabled={filteredOrders.length === 0}
+  >
+    <Download size={16} />
+    Export CSV
+  </button>
+
+  <button
+    className="orders-refresh-btn"
+    onClick={fetchOrders}
+  >
+    <RefreshCw size={16} />
+    Refresh Orders
+  </button></div>
       </div>
 
       {/* ORDER STATISTICS */}

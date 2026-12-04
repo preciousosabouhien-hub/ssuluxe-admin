@@ -3,6 +3,8 @@ import {
   Clock,
   PackageCheck,
   Truck,
+  Wallet,
+  TrendingUp,
 } from "lucide-react";
 
 import type { Order } from "../../types/order";
@@ -23,6 +25,30 @@ export default function OrderStats({ orders }: OrderStatsProps) {
   const delivered = orders.filter(
     (order) => order.order_status.toLowerCase() === "delivered"
   ).length;
+
+  // Exclude cancelled orders from order value calculations.
+  const activeOrders = orders.filter(
+    (order) => order.order_status.toLowerCase() !== "cancelled"
+  );
+
+  const totalOrderValue = activeOrders.reduce(
+    (total, order) => total + Number(order.total || 0),
+    0
+  );
+
+  const averageOrderValue =
+    activeOrders.length > 0
+      ? totalOrderValue / activeOrders.length
+      : 0;
+
+  const currency = orders[0]?.currency || "USD";
+
+  const formatPrice = (amount: number) =>
+    new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency,
+      maximumFractionDigits: 2,
+    }).format(amount);
 
   const stats = [
     {
@@ -48,6 +74,18 @@ export default function OrderStats({ orders }: OrderStatsProps) {
       value: delivered,
       icon: PackageCheck,
       className: "completed-icon",
+    },
+    {
+      title: "Total Order Value",
+      value: formatPrice(totalOrderValue),
+      icon: Wallet,
+      className: "revenue-icon",
+    },
+    {
+      title: "Average Order Value",
+      value: formatPrice(averageOrderValue),
+      icon: TrendingUp,
+      className: "average-icon",
     },
   ];
 
