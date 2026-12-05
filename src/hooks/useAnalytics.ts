@@ -94,5 +94,6 @@ export function useAnalytics() {
     error,
     fetchOrders,
     currency: orders[0]?.currency || "USD",
+    orders,
   };
 }

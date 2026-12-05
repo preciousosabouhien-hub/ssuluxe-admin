@@ -15,6 +15,9 @@ import { metrics } from "./data/dashboardData";
 import { useDashboard } from "./context/DashboardContext";
 import { useAnalytics } from "./hooks/useAnalytics";
 import AnalyticsOverview from "./components/analytics/AnalyticsOverview";
+import AnalyticsTrendChart from "./components/analytics/AnalyticsTrendChart";
+import BestSellingProducts from "./components/analytics/BestSellingProducts";
+
 
 function OverviewPage() {
 return (
@@ -34,8 +37,14 @@ return (
 );
 }
 function AnalyticsPage() {
-  const { analytics, loading, error, fetchOrders, currency } =
-    useAnalytics();
+  const {
+    analytics,
+    loading,
+    error,
+    fetchOrders,
+    currency,
+    orders,
+  } = useAnalytics();
 
   if (loading) {
     return <p>Loading analytics...</p>;
@@ -43,10 +52,10 @@ function AnalyticsPage() {
 
   if (error) {
     return (
-      <div className="card" style={{ padding: "24px" }}>
+      <section className="card" style={{ padding: "24px" }}>
         <p>Unable to load analytics: {error}</p>
         <button onClick={fetchOrders}>Try Again</button>
-      </div>
+      </section>
     );
   }
 
@@ -54,7 +63,7 @@ function AnalyticsPage() {
     <div className="analytics-page">
       <div className="analytics-page-header">
         <h2>Sales Analytics</h2>
-        <p>Monitor your store's sales performance and activity.</p>
+        <p>Monitor your store's order value and activity.</p>
       </div>
 
       <AnalyticsOverview
@@ -64,10 +73,18 @@ function AnalyticsPage() {
         productsSold={analytics.productsSold}
         currency={currency}
       />
+
+      <AnalyticsTrendChart
+        orders={orders}
+        currency={currency}
+      />
+
+      <BestSellingProducts 
+      products={analytics.bestSellingProducts}
+      currency={currency} />
     </div>
   );
 }
-
 export default function App() {
 const [sidebarOpen, setSidebarOpen] = useState(false);
 const { activePage } = useDashboard();

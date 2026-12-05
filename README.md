@@ -1,6 +1,7 @@
 # ReactBoard — Admin Dashboard UI
 
-A responsive React + TypeScript dashboard UI inspired by the supplied screenshot. It uses sample data only and is ready for later API integration.
+A responsive React + TypeScript dashboard UI.
+ It uses sample data only and is ready for later API integration.
 
 ## Features
 - Dark sidebar with workspace navigation and report links
