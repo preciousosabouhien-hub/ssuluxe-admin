@@ -16,7 +16,7 @@ interface OrderDetailsModalProps {
   order: Order;
   onClose: () => void;
   onUpdateStatus: (orderId: string, status: string) => Promise<void>;
-  onUpdateShippingStatus: ( orderId: string, status: "Shipped" | "Delivered"  ) => Promise<void>;
+  onUpdateShippingStatus: ( orderId: string, status: "Shipped" | "Delivered" | null ) => Promise<void>;
 }
 
 export default function OrderDetailsModal({
