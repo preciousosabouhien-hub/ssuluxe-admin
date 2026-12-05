@@ -5,6 +5,7 @@ import {
   Truck,
   Wallet,
   TrendingUp,
+  LoaderCircle,
 } from "lucide-react";
 
 import type { Order } from "../../types/order";
@@ -22,8 +23,12 @@ export default function OrderStats({ orders }: OrderStatsProps) {
     (order) => order.order_status.toLowerCase() === "processing"
   ).length;
 
+  const shipped = orders.filter(
+    (order) => order.shipping_status === "Shipped"
+  ).length;
+
   const delivered = orders.filter(
-    (order) => order.order_status.toLowerCase() === "delivered"
+    (order) => order.shipping_status  === "Delivered"
   ).length;
 
   // Exclude cancelled orders from order value calculations.
@@ -66,14 +71,20 @@ export default function OrderStats({ orders }: OrderStatsProps) {
     {
       title: "Processing",
       value: processing,
-      icon: Truck,
+      icon: LoaderCircle,
       className: "processing-icon",
     },
     {
-      title: "Delivered",
+      title: "Delivered Orders",
       value: delivered,
       icon: PackageCheck,
       className: "completed-icon",
+    },
+     {
+      title: "Shipped Orders",
+      value: shipped,
+      icon: Truck,
+      className: "processing-icon",
     },
     {
       title: "Total Order Value",
@@ -81,12 +92,7 @@ export default function OrderStats({ orders }: OrderStatsProps) {
       icon: Wallet,
       className: "revenue-icon",
     },
-    {
-      title: "Average Order Value",
-      value: formatPrice(averageOrderValue),
-      icon: TrendingUp,
-      className: "average-icon",
-    },
+
   ];
 
   return (

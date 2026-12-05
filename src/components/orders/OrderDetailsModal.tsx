@@ -16,14 +16,17 @@ interface OrderDetailsModalProps {
   order: Order;
   onClose: () => void;
   onUpdateStatus: (orderId: string, status: string) => Promise<void>;
+  onUpdateShippingStatus: ( orderId: string, status: "Shipped" | "Delivered"  ) => Promise<void>;
 }
 
 export default function OrderDetailsModal({
   order,
   onClose,
   onUpdateStatus,
+  onUpdateShippingStatus,
 }: OrderDetailsModalProps) {
   const [status, setStatus] = useState(order.order_status);
+  const [shippingStatus, setShippingStatus] = useState(order.shipping_status);
   const [saving, setSaving] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -61,6 +64,26 @@ export default function OrderDetailsModal({
       setSaving(false);
     }
   };
+  const handleShippingStatusUpdate = async () => {
+  if (shippingStatus === order.shipping_status) return;
+
+  setSaving(true);
+  setErrorMessage("");
+  setSuccessMessage("");
+
+  try {
+    await onUpdateShippingStatus(order.id, shippingStatus);
+    setSuccessMessage("Shipping status updated successfully.");
+  } catch (error) {
+    setErrorMessage(
+      error instanceof Error
+        ? error.message
+        : "Unable to update shipping status."
+    );
+  } finally {
+    setSaving(false);
+  }
+};
 
   return (
     <div className="order-modal-overlay" onClick={onClose}>
@@ -276,7 +299,31 @@ export default function OrderDetailsModal({
                 </p>
               )}
             </div>
+            {/* SHIPPING STATUS  */}
+            <div className="order-status-editor">
+  <label htmlFor="shipping-status">
+    Update Shipping Status
+  </label>
 
+  <select
+    id="shipping-status"
+    value={shippingStatus}
+    onChange={(e) =>
+      setShippingStatus(e.target.value as "Shipped" | "Delivered")
+    }
+  >
+    <option value="Shipped">Shipped</option>
+    <option value="Delivered">Delivered</option>
+  </select>
+
+  <button
+    onClick={handleShippingStatusUpdate}
+    disabled={saving || shippingStatus === order.shipping_status}
+  >
+    <Save size={16} />
+    {saving ? "Saving..." : "Update Shipping"}
+  </button>
+</div>
             {/* PAYMENT STATUS - DISPLAY ONLY */}
             <div className="order-modal-status">
               <div>

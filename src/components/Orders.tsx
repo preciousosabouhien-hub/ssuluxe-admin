@@ -84,7 +84,7 @@ function exportOrdersToCSV(orders: Order[]) {
   URL.revokeObjectURL(url);
 }
 export default function Orders() {
-  const { orders, loading, error, fetchOrders, updateOrderStatus, } = useOrders();
+  const { orders, loading, error, fetchOrders, updateOrderStatus, updateShippingStatus, } = useOrders();
 
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -242,6 +242,13 @@ export default function Orders() {
           ? { ...current, order_status: status }
           : null
       );
+    }}
+    onUpdateShippingStatus={async (orderId, shippingStatus) => {
+      await updateShippingStatus(orderId, shippingStatus);
+
+      setSelectedOrder((current) =>
+      current 
+    ? { ...current, shipping_status: shippingStatus } : null );
     }}
   />
 )}

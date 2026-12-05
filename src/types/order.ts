@@ -28,6 +28,7 @@ export interface Order {
   shipping_country: string;
   shipping_postal_code: string | null;
   shipping_method: string;
+  shipping_status: "Shipped" | "Delivered" | null;
 
   subtotal: number;
   shipping_fee: number;

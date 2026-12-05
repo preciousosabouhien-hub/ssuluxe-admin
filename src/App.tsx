@@ -3,11 +3,7 @@ import { useState } from "react";
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 import PageHeader from "./components/PageHeader";
-import MetricCard from "./components/MetricCard";
-import RevenueChart from "./components/RevenueChart";
-import {SalesActivityChart,CustomerSatisfaction,TrafficSources,} from "./components/AnalyticsCards";
 import Orders from "./components/Orders";
-import Wishlist from "./components/Wishlist";
 import Footer from "./components/Footer";
 import Toast from "./components/Toast";
 import Products from "./components/Products";
@@ -17,13 +13,13 @@ import { useAnalytics } from "./hooks/useAnalytics";
 import AnalyticsOverview from "./components/analytics/AnalyticsOverview";
 import AnalyticsTrendChart from "./components/analytics/AnalyticsTrendChart";
 import BestSellingProducts from "./components/analytics/BestSellingProducts";
+import OrderStatusBreakdown from "./components/analytics/OrderStatusBreakdown";
 
 
 function OverviewPage() {
 return (
 <><AnalyticsPage />
  
-    <CustomerSatisfaction />
 </> ); }
 
 function PlaceholderPage({ title, description}: {
@@ -78,10 +74,14 @@ function AnalyticsPage() {
         orders={orders}
         currency={currency}
       />
-
+     <div className="analytics-bottom-grid">
       <BestSellingProducts 
       products={analytics.bestSellingProducts}
       currency={currency} />
+
+      <OrderStatusBreakdown
+       statuses={analytics.orderStatus} />
+       </div>
     </div>
   );
 }

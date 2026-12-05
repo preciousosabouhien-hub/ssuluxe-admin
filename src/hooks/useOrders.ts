@@ -31,6 +31,7 @@ export function useOrders() {
           shipping_country,
           shipping_postal_code,
           shipping_method,
+          shipping_status,
           subtotal,
           shipping_fee,
           total,
@@ -99,6 +100,32 @@ export function useOrders() {
     await fetchOrders();
   };
 
+  // Update ShippingStatus
+  const updateShippingStatus = async (
+    orderId: string,
+    status: "Shipped" | "Deliverd"
+  ) => {
+    const { data, error } = await supabase
+    .from("orders")
+    .update({
+      shipping_status: status,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", orderId)
+    .select("id")
+    .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      throw new Error(
+        "Shipping status was not updated. Check your Supabase UPDATE policy."
+      );
+    }
+
+    await fetchOrders();
+  };
+
   // Update payment status
   const updatePaymentStatus = async (
     orderId: string,
@@ -135,6 +162,7 @@ export function useOrders() {
     error,
     fetchOrders,
     updateOrderStatus,
+    updateShippingStatus,
     updatePaymentStatus,
   };
 }
