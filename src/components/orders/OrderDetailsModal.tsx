@@ -16,7 +16,7 @@ interface OrderDetailsModalProps {
   order: Order;
   onClose: () => void;
   onUpdateStatus: (orderId: string, status: string) => Promise<void>;
-  onUpdateShippingStatus: ( orderId: string, status: "Shipped" | "Delivered" | null ) => Promise<void>;
+  onUpdateShippingStatus: ( orderId: string, status: "Shipped" | "Delivered" ) => Promise<void>;
 }
 
 export default function OrderDetailsModal({
@@ -26,7 +26,7 @@ export default function OrderDetailsModal({
   onUpdateShippingStatus,
 }: OrderDetailsModalProps) {
   const [status, setStatus] = useState(order.order_status);
-  const [shippingStatus, setShippingStatus] = useState(order.shipping_status);
+  const [shippingStatus, setShippingStatus] = useState<"Shipped" | "Delivered" | null >(order.shipping_status);
   const [saving, setSaving] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -307,7 +307,7 @@ export default function OrderDetailsModal({
 
   <select
     id="shipping-status"
-    value={shippingStatus}
+    value={shippingStatus ?? ""}
     onChange={(e) =>
       setShippingStatus(e.target.value as "Shipped" | "Delivered")
     }

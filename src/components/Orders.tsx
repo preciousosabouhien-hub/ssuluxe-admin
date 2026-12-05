@@ -244,6 +244,8 @@ export default function Orders() {
       );
     }}
     onUpdateShippingStatus={async (orderId, shippingStatus) => {
+      if (!shippingStatus) return;
+      
       await updateShippingStatus(orderId, shippingStatus);
 
       setSelectedOrder((current) =>
