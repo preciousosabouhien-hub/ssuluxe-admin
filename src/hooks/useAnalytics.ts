@@ -1,12 +1,42 @@
 import { useMemo } from "react";
 import { useOrders } from "./useOrders";
+import type { AnalyticsDateRange } from "../types/analytics";
 
-export function useAnalytics() {
+export function useAnalytics(
+  dateRange: AnalyticsDateRange = "Last 30 days"
+) {
   const { orders, loading, error, fetchOrders } = useOrders();
 
   const analytics = useMemo(() => {
+    // Calculate reporting period
+    const now = new Date();
+    const startDate = new Date(now);
+
+    switch (dateRange) {
+      case "Last 7 days":
+        startDate.setDate(now.getDate() - 6);
+        break;
+
+      case "Last 30 days":
+        startDate.setDate(now.getDate() - 29);
+        break;
+
+      case "This year":
+        startDate.setMonth(0, 1);
+        break;
+    }
+
+    startDate.setHours(0, 0, 0, 0);
+
+    // Filter orders by selected reporting period
+    const filteredOrders = orders.filter((order) => {
+      const orderDate = new Date(order.created_at);
+
+      return orderDate >= startDate && orderDate <= now;
+    });
+
     // Exclude cancelled orders from sales calculations
-    const validOrders = orders.filter(
+    const validOrders = filteredOrders.filter(
       (order) => order.order_status.toLowerCase() !== "cancelled"
     );
 
@@ -69,7 +99,7 @@ export function useAnalytics() {
       cancelled: 0,
     };
 
-    orders.forEach((order) => {
+    filteredOrders.forEach((order) => {
       const status = order.order_status.toLowerCase();
 
       if (status in orderStatus) {
@@ -79,14 +109,14 @@ export function useAnalytics() {
 
     return {
       totalOrderValue,
-      totalOrders: orders.length,
+      totalOrders: filteredOrders.length,
       validOrders: validOrders.length,
       averageOrderValue,
       productsSold,
       bestSellingProducts,
       orderStatus,
     };
-  }, [orders]);
+  }, [orders, dateRange]);
 
   return {
     analytics,

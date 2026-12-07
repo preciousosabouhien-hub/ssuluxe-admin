@@ -1,5 +1,4 @@
 import { useState } from "react";
-
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 import PageHeader from "./components/PageHeader";
@@ -14,6 +13,7 @@ import AnalyticsOverview from "./components/analytics/AnalyticsOverview";
 import AnalyticsTrendChart from "./components/analytics/AnalyticsTrendChart";
 import BestSellingProducts from "./components/analytics/BestSellingProducts";
 import OrderStatusBreakdown from "./components/analytics/OrderStatusBreakdown";
+import type { AnalyticsDateRange } from "./types/analytics";
 
 
 function OverviewPage() {
@@ -31,8 +31,10 @@ return (
 {description} </p>
 </section>
 );
-}
-function AnalyticsPage() {
+}function AnalyticsPage() {
+  const [dateRange, setDateRange] =
+    useState<AnalyticsDateRange>("Last 30 days");
+
   const {
     analytics,
     loading,
@@ -40,7 +42,7 @@ function AnalyticsPage() {
     fetchOrders,
     currency,
     orders,
-  } = useAnalytics();
+  } = useAnalytics(dateRange);
 
   if (loading) {
     return <p>Loading analytics...</p>;
@@ -58,13 +60,27 @@ function AnalyticsPage() {
   return (
     <div className="analytics-page">
       <div className="analytics-page-header">
-        <h2>Sales Analytics</h2>
-        <p>Monitor your store's order value and activity.</p>
+        <div>
+          <h2>Sales Analytics</h2>
+          <p>Monitor your store's order value and activity.</p>
+        </div>
+
+        <select
+          value={dateRange}
+          onChange={(e) =>
+            setDateRange(e.target.value as AnalyticsDateRange)
+          }
+          className="analytics-date-filter"
+        >
+          <option value="Last 7 days">Last 7 days</option>
+          <option value="Last 30 days">Last 30 days</option>
+          <option value="This year">This year</option>
+        </select>
       </div>
 
       <AnalyticsOverview
         totalOrderValue={analytics.totalOrderValue}
-        totalOrders={analytics.validOrders}
+        totalOrders={analytics.totalOrders}
         averageOrderValue={analytics.averageOrderValue}
         productsSold={analytics.productsSold}
         currency={currency}
@@ -74,14 +90,17 @@ function AnalyticsPage() {
         orders={orders}
         currency={currency}
       />
-     <div className="analytics-bottom-grid">
-      <BestSellingProducts 
-      products={analytics.bestSellingProducts}
-      currency={currency} />
 
-      <OrderStatusBreakdown
-       statuses={analytics.orderStatus} />
-       </div>
+      <div className="analytics-bottom-grid">
+        <BestSellingProducts
+          products={analytics.bestSellingProducts}
+          currency={currency}
+        />
+
+        <OrderStatusBreakdown
+          statuses={analytics.orderStatus}
+        />
+      </div>
     </div>
   );
 }
