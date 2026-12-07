@@ -71,7 +71,9 @@ export default function OrderDetailsModal({
   setErrorMessage("");
   setSuccessMessage("");
 
-  try {
+  try { if (!shippingStatus){
+    return;
+  }
     await onUpdateShippingStatus(order.id, shippingStatus);
     setSuccessMessage("Shipping status updated successfully.");
   } catch (error) {

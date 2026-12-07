@@ -103,7 +103,7 @@ export function useOrders() {
   // Update ShippingStatus
   const updateShippingStatus = async (
     orderId: string,
-    status: "Shipped" | "Deliverd"
+    status: "Shipped" | "Delivered"
   ) => {
     const { data, error } = await supabase
     .from("orders")
