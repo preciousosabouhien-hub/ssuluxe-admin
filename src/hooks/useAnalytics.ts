@@ -115,6 +115,7 @@ export function useAnalytics(
       productsSold,
       bestSellingProducts,
       orderStatus,
+      filteredOrders,
     };
   }, [orders, dateRange]);
 
@@ -125,5 +126,6 @@ export function useAnalytics(
     fetchOrders,
     currency: orders[0]?.currency || "USD",
     orders,
+    filteredOrders: analytics.filteredOrders,
   };
 }

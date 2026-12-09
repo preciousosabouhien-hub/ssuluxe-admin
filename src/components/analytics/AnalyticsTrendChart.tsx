@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import {
   LineChart,
@@ -11,13 +11,14 @@ import {
 } from "recharts";
 
 import type { Order } from "../../types/order";
+import type { AnalyticsDateRange } from "../../types/analytics";
 
 interface AnalyticsTrendChartProps {
   orders: Order[];
   currency: string;
+  dateRange: AnalyticsDateRange;
 }
 
-type DateRange = "Last 7 days" | "Last 30 days" | "This year";
 
 function getDateKey(date: Date) {
   const year = date.getFullYear();
@@ -30,78 +31,79 @@ function getDateKey(date: Date) {
 export default function AnalyticsTrendChart({
   orders,
   currency,
+  dateRange,
 }: AnalyticsTrendChartProps) {
-  const [dateRange, setDateRange] = useState<DateRange>("Last 30 days");
+const chartData = useMemo(() => {
+  const today = new Date();
 
-  const chartData = useMemo(() => {
-    const today = new Date();
-    const data: {
-      date: string;
-      label: string;
-      orderValue: number;
-      orders: number;
-    }[] = [];
+  const data: {
+    date: string;
+    label: string;
+    orderValue: number;
+    orders: number;
+  }[] = [];
 
-    if (dateRange === "This year") {
-      const year = today.getFullYear();
+  // This year: display monthly data
+  if (dateRange === "This year") {
+    const year = today.getFullYear();
 
-      for (let month = 0; month < 12; month++) {
-        const monthOrders = orders.filter((order) => {
-          const orderDate = new Date(order.created_at);
+    for (let month = 0; month <= today.getMonth(); month++) {
+      const monthOrders = orders.filter((order) => {
+        const orderDate = new Date(order.created_at);
 
-          return (
-            orderDate.getFullYear() === year &&
-            orderDate.getMonth() === month &&
-            order.order_status.toLowerCase() !== "cancelled"
-          );
-        });
+        return (
+          orderDate.getFullYear() === year &&
+          orderDate.getMonth() === month &&
+          order.order_status.toLowerCase() !== "cancelled"
+        );
+      });
 
-        data.push({
-          date: `${year}-${String(month + 1).padStart(2, "0")}`,
-          label: new Date(year, month, 1).toLocaleDateString("en-US", {
-            month: "short",
-          }),
-          orderValue: monthOrders.reduce(
-            (sum, order) => sum + Number(order.total || 0),
-            0
-          ),
-          orders: monthOrders.length,
-        });
-      }
-    } else {
-      const days = dateRange === "Last 7 days" ? 7 : 30;
-
-      for (let i = days - 1; i >= 0; i--) {
-        const date = new Date(today);
-        date.setDate(today.getDate() - i);
-
-        const dateKey = getDateKey(date);
-
-        const dayOrders = orders.filter((order) => {
-          return (
-            getDateKey(new Date(order.created_at)) === dateKey &&
-            order.order_status.toLowerCase() !== "cancelled"
-          );
-        });
-
-        data.push({
-          date: dateKey,
-          label: date.toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric",
-          }),
-          orderValue: dayOrders.reduce(
-            (sum, order) => sum + Number(order.total || 0),
-            0
-          ),
-          orders: dayOrders.length,
-        });
-      }
+      data.push({
+        date: `${year}-${String(month + 1).padStart(2, "0")}`,
+        label: new Date(year, month, 1).toLocaleDateString("en-US", {
+          month: "short",
+        }),
+        orderValue: monthOrders.reduce(
+          (sum, order) => sum + Number(order.total || 0),
+          0
+        ),
+        orders: monthOrders.length,
+      });
     }
+  } else {
+    // Last 7 days or Last 30 days: display daily data
+    const days = dateRange === "Last 7 days" ? 7 : 30;
 
-    return data;
-  }, [orders, dateRange]);
+    for (let i = days - 1; i >= 0; i--) {
+      const date = new Date(today);
+      date.setDate(today.getDate() - i);
 
+      const dateKey = getDateKey(date);
+
+      const dayOrders = orders.filter((order) => {
+        return (
+          getDateKey(new Date(order.created_at)) === dateKey &&
+          order.order_status.toLowerCase() !== "cancelled"
+        );
+      });
+
+      data.push({
+        date: dateKey,
+        label: date.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+        }),
+        orderValue: dayOrders.reduce(
+          (sum, order) => sum + Number(order.total || 0),
+          0
+        ),
+        orders: dayOrders.length,
+      });
+    }
+  }
+
+  return data;
+}, [orders, dateRange]);
   const formatCurrency = (value: number) =>
     new Intl.NumberFormat("en-US", {
       style: "currency",
@@ -117,15 +119,6 @@ export default function AnalyticsTrendChart({
           <p>Track your order value and order activity over time.</p>
         </div>
 
-        <select
-          value={dateRange}
-          onChange={(e) => setDateRange(e.target.value as DateRange)}
-          aria-label="Select analytics date range"
-        >
-          <option>Last 7 days</option>
-          <option>Last 30 days</option>
-          <option>This year</option>
-        </select>
       </div>
 
       <div className="analytics-trend-chart">

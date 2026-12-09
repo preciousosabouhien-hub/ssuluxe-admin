@@ -6,7 +6,6 @@ import Orders from "./components/Orders";
 import Footer from "./components/Footer";
 import Toast from "./components/Toast";
 import Products from "./components/Products";
-import { metrics } from "./data/dashboardData";
 import { useDashboard } from "./context/DashboardContext";
 import { useAnalytics } from "./hooks/useAnalytics";
 import AnalyticsOverview from "./components/analytics/AnalyticsOverview";
@@ -31,7 +30,8 @@ return (
 {description} </p>
 </section>
 );
-}function AnalyticsPage() {
+}
+function AnalyticsPage() {
   const [dateRange, setDateRange] =
     useState<AnalyticsDateRange>("Last 30 days");
 
@@ -41,7 +41,7 @@ return (
     error,
     fetchOrders,
     currency,
-    orders,
+    filteredOrders,
   } = useAnalytics(dateRange);
 
   if (loading) {
@@ -87,8 +87,9 @@ return (
       />
 
       <AnalyticsTrendChart
-        orders={orders}
+        orders={filteredOrders}
         currency={currency}
+        dateRange={dateRange}
       />
 
       <div className="analytics-bottom-grid">
