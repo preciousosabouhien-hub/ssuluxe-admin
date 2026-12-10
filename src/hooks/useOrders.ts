@@ -74,57 +74,69 @@ export function useOrders() {
     }
   }, []);
 
-  // Update order status
-  const updateOrderStatus = async (
-    orderId: string,
-    status: string
-  ) => {
-    const { data, error } = await supabase
-      .from("orders")
-      .update({
-        order_status: status,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", orderId)
-      .select("id")
-      .maybeSingle();
+  // Send status updates to the Next.js API
+const sendStatusUpdate = async (
+  orderId: string,
+  statusType: "order" | "shipping",
+  status: string
+) => {
+  const {
+    data: { session },
+    error: sessionError,
+  } = await supabase.auth.getSession();
 
-    if (error) throw error;
+  if (sessionError || !session?.access_token) {
+    throw new Error("Your session has expired. Please log in again.");
+  }
 
-    if (!data) {
-      throw new Error(
-        "Order was not updated. Check your Supabase UPDATE policy."
-      );
+  const apiUrl = import.meta.env.VITE_STOREFRONT_API_URL;
+
+  if (!apiUrl) {
+    throw new Error("Storefront API URL is not configured.");
+  }
+
+  const response = await fetch(
+    `${apiUrl.replace(/\/$/, "")}/api/admin/orders/status`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session.access_token}`,
+      },
+      body: JSON.stringify({
+        orderId,
+        statusType,
+        status,
+      }),
     }
+  );
 
-    await fetchOrders();
-  };
+  const result = await response.json();
 
-  // Update ShippingStatus
-  const updateShippingStatus = async (
-    orderId: string,
-    status: "Shipped" | "Delivered"
-  ) => {
-    const { data, error } = await supabase
-    .from("orders")
-    .update({
-      shipping_status: status,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", orderId)
-    .select("id")
-    .maybeSingle();
+  if (!response.ok) {
+    throw new Error(
+      result.error || "Unable to update order status."
+    );
+  }
 
-    if (error) throw error;
+  await fetchOrders();
+};
 
-    if (!data) {
-      throw new Error(
-        "Shipping status was not updated. Check your Supabase UPDATE policy."
-      );
-    }
+// Update order status
+const updateOrderStatus = async (
+  orderId: string,
+  status: string
+) => {
+  await sendStatusUpdate(orderId, "order", status);
+};
 
-    await fetchOrders();
-  };
+// Update shipping status
+const updateShippingStatus = async (
+  orderId: string,
+  status: "Shipped" | "Delivered"
+) => {
+  await sendStatusUpdate(orderId, "shipping", status);
+};
 
   // Update payment status
   const updatePaymentStatus = async (
