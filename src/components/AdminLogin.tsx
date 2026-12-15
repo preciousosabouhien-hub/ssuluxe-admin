@@ -33,6 +33,12 @@ export default function AdminLogin() {
   return (
     <div className="admin-login-page">
       <form className="admin-login-card" onSubmit={handleSubmit}>
+         <img
+      src="https://www.ssusuluxe.org/ssuxuluxe_hair.svg"
+      alt="Ssuxuluxe Hair"
+      width={150}
+      height={150}
+      className="login-image" />
         <h1>Ssuxuluxe Hair</h1>
         <p className="admin-title">Administrator Dashboard</p>
 
