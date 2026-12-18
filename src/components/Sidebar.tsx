@@ -14,7 +14,7 @@ export default function Sidebar({open,onClose}:{open:boolean;onClose:()=>void}){
  <aside className={`sidebar ${open?"sidebar-open":""}`}>
  <div className="brand">
     <div className="brand-mark">  </div>
-    <span>Ssuxu <span className="brand-light">Luxe</span></span>
+    <span>SsuxuLuxe</span>
  <button className="mobile-close" onClick={onClose} aria-label="Close"><X size={18}/></button></div>
  <nav>{groups.map(group=><div className="nav-group" key={group.label}><p className="nav-label">{group.label}
     </p>{group.items.map(item=>{const Icon=item.icon;

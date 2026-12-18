@@ -64,7 +64,7 @@ function AnalyticsPage() {
           <h2>Sales Analytics</h2>
           <p>Monitor your store's order value and activity.</p>
         </div>
-
+      <div className="analytics-range">
         <select
           value={dateRange}
           onChange={(e) =>
@@ -75,7 +75,7 @@ function AnalyticsPage() {
           <option value="Last 7 days">Last 7 days</option>
           <option value="Last 30 days">Last 30 days</option>
           <option value="This year">This year</option>
-        </select>
+        </select></div>
       </div>
 
       <AnalyticsOverview

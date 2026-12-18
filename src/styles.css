@@ -161,7 +161,7 @@
 }
 
 .products-toolbar p {
-  color: #888;
+  color: #e0e0e0;
   font-size: 14px;
 }
 
@@ -183,7 +183,7 @@
   overflow-x: auto;
   background: var(--complimentary-sidebar-color);
   border-radius: 12px;
-  border: 1px solid #eee;
+  border: 1px solid #ffffff;
 }
 
 .products-table {
@@ -202,7 +202,7 @@
 }
 
 .products-table th {
-  background: #ffffffaf;
+  background: #fffffffd;
   color: var(--complimentary-color-2);
   font-weight: 600;
 }
@@ -220,10 +220,11 @@
   letter-spacing: 0.5px;
 }
 .products-table tr:hover{
-  background:#f1ebeb;
+  background:#f7f7f7;
 }
 .products-table td:hover{
-  background-color: #c9c1c1;
+  background-color: #f0e8e8;
+  border-left:2px solid #025326;
 }
 .product-status {
   padding: 6px 10px;
@@ -627,11 +628,11 @@ transition: all 0.5s ease-in;
   display: flex;
   align-items: center;
   gap: 16px;
-  background: #fffefe;
+  background: #ffffff;
   border:none;
   border-radius: 12px;
   padding: 22px;
-  box-shadow: 0 3px 12px rgba(236, 155, 232, 0.637);
+ 
 }
 
 .orders-stat-icon {
@@ -640,7 +641,7 @@ transition: all 0.5s ease-in;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f4e9df;
+  background: #f7f2f2;
   color: var(--complimentary-color-2);
   border-radius: 10px;
   flex-shrink: 0;
@@ -1532,22 +1533,22 @@ background: #d44242;
 }
 
 .analytics-revenue {
-  background: #f2e9df;
+  background: #d1fae1;
   color: #00c441;
 }
 
 .analytics-orders {
-  background: #e9f0e8;
+  background: #cfe3f0;
   color: #0071db;
 }
 
 .analytics-average {
-  background: #f5eee4;
+  background: #fde8c8;
   color: #e08a12;
 }
 
 .analytics-products {
-  background: #eeeaf3;
+  background: #e2d1f8;
   color: #76618c;
 }
 
@@ -1590,7 +1591,7 @@ background: #d44242;
   font-size: 13px;
 }
 
-.analytics-trend-header select {
+ /* .analytics-trend-header select {
   padding: 10px 14px;
   border: 1px solid #e8e0d8;
   border-radius: 8px;
@@ -1598,7 +1599,71 @@ background: #d44242;
   color: #070504;
   outline: none;
   cursor: pointer;
+} */
+
+.analytics-range
+  {
+  position: relative;
+  display: inline-block;
+  width: 220px;
 }
+
+.analytics-range select {
+  /* 1. Remove default browser styling */
+  appearance: none;
+  --webkit-appearance: none;
+  
+  /* 2. Box styling */
+  width: 100%;
+  padding: 10px 36px 10px 12px;
+  font-size: 16px;
+  color: #000000;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Hover and Focus states */
+.analytics-range select:hover {
+  border-color: #9ca3af;
+}
+
+.analytics-range select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* 3. Custom dropdown arrow */
+.analytics-range::after {
+  content: "▼";
+  font-size: 12px;
+  color: var(--complimentary-color-2-variant);
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none; /* Allows clicks to pass through to the select */
+}
+/* Style the open dropdown box */
+select,
+::picker(select) {
+  appearance: base-select;
+}
+
+/*styling individual options */
+option {
+  padding: 10px 15px;
+}
+option:checked {
+  font-weight: bold;
+  background: var(--complimentary-color-2);
+  color:#fff;
+}
+
+
+
 
 .analytics-trend-chart {
   width: 100%;
@@ -1680,7 +1745,8 @@ background: #d44242;
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  background: #f2e9df;
+  border: 1px solid #ebe2d6;
+  background:#f2fdf8;
   color: #a42bd4;
   font-weight: 700;
 }
@@ -1775,10 +1841,10 @@ background: #d44242;
 
 .order-status-track {
   width: 100%;
-  height: 9px;
+  height: 5px;
   overflow: hidden;
   border-radius: 20px;
-  background: #f0ebe6;
+  background: #f1f1f1;
 }
 
 .order-status-fill {
@@ -1800,6 +1866,7 @@ background: #d44242;
 
 .order-status-total strong {
   font-size: 17px;
+  color:#000;
 }
 /* Analytics Bottom Grid */
 .analytics-bottom-grid {
@@ -2091,7 +2158,7 @@ button:focus-visible, input:focus-visible, select:focus-visible
           width: 32px; 
           height: 32px; 
           border-radius: 10px; 
-          background:url(/icon.png);
+          background:url(/icon.jpeg);
           background-repeat: no-repeat;
           background-size: cover;
           background-position: center;
